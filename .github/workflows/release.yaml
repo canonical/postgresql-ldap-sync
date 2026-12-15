@@ -46,7 +46,7 @@ jobs:
       - name: "Checkout"
         uses: actions/checkout@v7
         with:
-          persist-credentials: false
+          persist-credentials: true
       - name: "Download all the dists"
         uses: actions/download-artifact@v8
         with:
@@ -61,7 +61,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VAR_VERSION: ${{ needs.build.outputs.VERSION }}
-    permissions: {}
+    permissions:
+      contents: write
     cache-mode: none
 
   upload-pypi:
